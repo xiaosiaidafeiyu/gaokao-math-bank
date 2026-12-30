@@ -99,7 +99,7 @@
   node src\check-video-figures.mjs
   ```
 
-  它会列出每段视频的图示类型、`fig/cam` 动画动作数量；**没有图示且没有登记豁免的新视频会直接报错**。历史上已发布的纯板书视频（2025 Q15/Q16/Q18/Q19、2026 Q17/Q18/Q19）在 `LEGACY_BOARD_ONLY` 中登记为存量，不强行返工；以后重做时按新标准补图即可。
+  它会列出每段视频的图示类型、`fig/cam` 动画动作数量；**没有图示且没有登记豁免的新视频会直接报错**。2025 Q15/Q18/Q19 与 2026 Q17/Q18/Q19 已按本流程补上图示动画；目前仅 2025 Q16 仍在 `LEGACY_BOARD_ONLY` 中登记为历史纯板书视频。
 
 ### 3.2 三种 figure 的最小写法
 
@@ -224,11 +224,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 | 测试 | 点击流、交互、视频 QA、公网脚本（`.tmp/`、`.deploy/`） |
 | 发布 | `dist/`、`gaokao-math-bank-public.zip`、新 `?v=` 二维码与 README/DEPLOY 记录 |
 
-## 7. 当前存量说明
+## 7. 当前图示覆盖与存量说明
 
-在“图示动画为默认要求”生效前，已有以下纯板书白板视频（已上线，本次不强行重做）：
+到 2026-12-30，10 段视频中 9 段已带图示动画：
 
-- 2026：Q17、Q18、Q19
-- 2025：Q15、Q16、Q18、Q19
+- 2026 Q15（solid3d）、Q16（plane2d）、Q17（graph：分布柱状图）、Q18（graph：椭圆与动直线）、Q19（graph：分段/奇函数图象）
+- 2025 Q17（solid3d）、Q15（graph：条件概率对比条形图）、Q18（graph：椭圆/轨迹圆）、Q19（graph：函数图象与峰值）
 
-2026 Q15（solid3d）、Q16（plane2d）与 2025 Q17（solid3d）已有图示动画。`src/check-video-figures.mjs` 的 `LEGACY_BOARD_ONLY` 记录了这些存量；以后如果重做它们，补上 `figure` 即可自动从 legacy 转为合格项。新试卷默认不再享受 legacy 豁免。
+目前只剩 **2025 Q16** 为历史纯板书视频（在 `src/check-video-figures.mjs` 的 `LEGACY_BOARD_ONLY` 中登记）；以后若重做，按本流程的“数列/部分和”思路补一个图示即可，补上 `figure` 后会自动从 legacy 转为合格项。新试卷默认不再享受 legacy 豁免。

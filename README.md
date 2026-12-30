@@ -6,9 +6,9 @@
 
 **在电脑上打开 `index.html` 即可**。如果要分享给别人，请带上整个 `gaokao-math-bank/` 文件夹，至少要有 `index.html` 和两套试卷每题（`videos/qXX/` 与 `videos/2025/qXX/`）的 `video.mp4`、`cover.png`、`subtitles.srt`。只拷走 `index.html` 时，题目和交互讲解仍然可用，但视频无法播放。
 
-> **线上地址（手机 / 微信可直接打开）：** <https://xiaosiaidafeiyu.github.io/gaokao-math-bank/?v=6>
+> **线上地址（手机 / 微信可直接打开）：** <https://xiaosiaidafeiyu.github.io/gaokao-math-bank/?v=7>
 >
-> 缓存刷新参数：`?v=6`（链接与二维码图片均已采用该版本）。
+> 缓存刷新参数：`?v=7`（链接与二维码图片均已采用该版本）。
 >
 > 站点已发布到 GitHub Pages，公开仓库是 [xiaosiaidafeiyu/gaokao-math-bank](https://github.com/xiaosiaidafeiyu/gaokao-math-bank)。在微信里请打开这个网址或扫它的二维码，不要点开 `index.html` 文件。更新时重新构建并更新仓库的 `main` 分支，GitHub Pages 会自动发布到同一网址；发布目录 `dist/`、压缩包和上传步骤见 [DEPLOY.md](DEPLOY.md)。本次发布的 CDN commit、线上索引哈希、部署 commit 与公网测试结果见第 3 节末尾的「本轮发布记录」。
 
@@ -16,7 +16,7 @@
 
 ![微信二维码](gaokao-math-bank-qrcode.png)
 
-> 二维码图片：`gaokao-math-bank-qrcode.png`，已按 `?v=6` 重新生成，扫码即可打开最新版。
+> 二维码图片：`gaokao-math-bank-qrcode.png`，已按 `?v=7` 重新生成，扫码即可打开最新版。
 
 ---
 
@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|---|
 | 2026 新课标Ⅰ卷（全国一卷） | 15 | 13 分 | 立体几何：线面平行、线面角、点到平面距离 | (1)(2) | 3D 讲解 | 白板视频 · 3:16 |
 | 2026 新课标Ⅰ卷（全国一卷） | 16 | 15 分 | 解三角形：余弦定理、正弦定理、勾股定理 | (1)(2) | 3D 讲解 | 白板视频 · 2:44 |
-| 2026 新课标Ⅰ卷（全国一卷） | 17 | 15 分 | 概率统计：投篮停止次数、分布列与条件概率 | (1)(2)，其中 (2) 含 (i)(ii) | 交互分布图（4 步） | 白板视频 · 3:23 |
+| 2026 新课标Ⅰ卷（全国一卷） | 17 | 15 分 | 概率统计：投篮停止次数、分布列与条件概率 | (1)(2)，其中 (2) 含 (i)(ii) | 交互分布图（4 步） | 白板视频 · 3:24 |
 | 2026 新课标Ⅰ卷（全国一卷） | 18 | 17 分 | 解析几何：椭圆方程、面积比与角的最值 | (1)(2)，其中 (2) 含 (i)(ii) | 交互椭圆坐标图（5 步） | 白板视频 · 3:37 |
 | 2026 新课标Ⅰ卷（全国一卷） | 19 | 17 分 | 函数与集合：集合 $D(x_0)$ 与单调性证明 | (1)(2)(3)，其中 (3) 含 (i)(ii) | 分步证明 + 图示（7 步） | 白板视频 · 5:42 |
 
@@ -69,7 +69,9 @@
 
 > **2025 白板视频（已全部接入）**：五题 `videos/2025/qXX/timeline.json` 均为 `style=whiteboard`、`tts=edge`（`edge:zh-CN-XiaoxiaoNeural`）；时长取自各题 `timeline.json` 的 `duration` 字段：Q15 148.576（字幕注音泄漏修正后重渲染）+ Q16 112.732 + Q17 162.062 + Q18 199.938 + Q19 226.242 = **五题总计 849.550 秒（约 14 分 10 秒）**，表中为四舍五入到秒的值。五题 `video.mp4`、`cover.png`、`timeline.json`、`subtitles.srt` 均已齐全，`build_bank.py` 已为 2025 五题挂载 `question.video`，线上五题均可播放。
 
-两套试卷的视频均为 **whiteboard 白板** 风格，配音为 **edge-tts · zh-CN-XiaoxiaoNeural**（免费兜底）。全部 10 段在线 MP4 均已转码并复核为 **1280×720 / 30fps** 的 H.264 Main（`yuv420p`）+ AAC 44.1kHz，适合手机和微信播放；线上视频文件合计约 **35.64 MB**（2026 约 20.50 MB + 2025 约 15.13 MB）。2026 年的五题时长取自各自 `timeline.json`：196.016 + 164.303 + 202.862 + 216.992 + 342.268 = **1122.441 秒（约 18 分 42 秒）**，本地另保留 1080p 母版；2025 年的五题总计 **849.550 秒（约 14 分 10 秒）**（分题时长见上表）。**十段在线视频合计 1971.991 秒（约 32 分 52 秒）。** 播放器同时带有 `playsinline`、`webkit-playsinline`、`x5-playsinline`、`x5-video-player-type="h5"` 等微信内联播放属性。
+两套试卷的视频均为 **whiteboard 白板** 风格，配音为 **edge-tts · zh-CN-XiaoxiaoNeural**（免费兜底）。全部 10 段在线 MP4 均已转码并复核为 **1280×720 / 30fps** 的 H.264 Main（`yuv420p`）+ AAC 44.1kHz，适合手机和微信播放；线上视频文件合计约 **36.53 MB**（2026 约 20.96 MB + 2025 约 15.57 MB）。2026 年的五题时长取自各自 `timeline.json`：196.016 + 164.303 + 203.961 + 216.992 + 342.268 = **1123.540 秒（约 18 分 44 秒）**，本地另保留 1080p 母版；2025 年的五题总计 **849.550 秒（约 14 分 10 秒）**（分题时长见上表）。**十段在线视频合计 1973.090 秒（约 32 分 53 秒）。** 播放器同时带有 `playsinline`、`webkit-playsinline`、`x5-playsinline`、`x5-video-player-type="h5"` 等微信内联播放属性。
+
+**图示动画覆盖**：2026 Q15（solid3d）、Q16（plane2d）、Q17（分布柱状图）、Q18（椭圆与动直线）、Q19（分段/奇函数图象）以及 2025 Q17（solid3d）、Q15（条件概率对比条形图）、Q18（椭圆/轨迹圆）、Q19（函数图象）均已带图示动画；目前只有 2025 Q16 仍是历史纯板书视频。图示制作规范见 [ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)。
 
 使用流程：
 
@@ -172,7 +174,7 @@ gaokao-math-bank/
 - `duration` 取自对应题 `timeline.json` 的 `duration`（保留 3 位小数）；章节来自 `timeline.json` 的 `scenes[]`（`short`、`title`、`at`），点击会把播放器跳到对应时间。
 - 字幕由板书引擎逐字烧录进 MP4 画面（和 `preview.html` 中看到的一致）；网页不再叠加 `<track>`，避免出现双份字幕。`subtitles.srt` 以文件链接提供下载。
 - 视频文件同时使用相对地址（2026：`videos/qXX/video.mp4`；2025：`videos/2025/qXX/video.mp4`，作为 GitHub Pages 回退）和 Gcore/jsDelivr 地址（`cdnSrc`，由 `VIDEO_CDN_BASE + "/" + videoRoot + "/" + qid + "/video.mp4"` 组成）。在 HTTP(S) 页面中优先播放 CDN 视频，CDN 请求失败时会自动回退到 GitHub Pages；离线以 `file://` 打开时直接用本地文件。
-- 相对视频地址会自动附加 `?v=<文件修改时间>` 作为版本号；替换视频后会生成新地址，避免微信或浏览器继续播放旧缓存。CDN 前缀在 `src/build_bank.py` 的 `VIDEO_CDN_BASE` 中，当前指向本次最终成品视频提交 `52e14f8d0e4bbe17479e576f9bd833109cce2899`；以后更换视频文件时，要同步更新该提交并重新发布。
+- 相对视频地址会自动附加 `?v=<文件修改时间>` 作为版本号；替换视频后会生成新地址，避免微信或浏览器继续播放旧缓存。CDN 前缀在 `src/build_bank.py` 的 `VIDEO_CDN_BASE` 中，当前指向本次最终成品视频提交 `c5116544cc3550e6db9708e04ec8859c6486f171`；以后更换视频文件时，要同步更新该提交并重新发布。
 
 ---
 
@@ -237,15 +239,16 @@ gaokao-math-bank/
   4. 视频生成后检查 `warnings` / `layout` 均为 0；运行 `src\optimize-mobile-videos.ps1` 转成 1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz 的网页版，并用 `ffprobe` 确认尺寸、时长与音轨；
   5. 每题记录出处、年份、卷别，避免后续混卷。
 
-**本轮发布记录（2026-12-30，最终发布已完成）**：本地回归与公网测试全部通过，线上索引与本地完全一致。
+**本轮发布记录（2026-12-30，图示动画升级后最终发布已完成）**：本地回归与公网测试全部通过，线上索引与本地完全一致。
 
-- **线上地址**：<https://xiaosiaidafeiyu.github.io/gaokao-math-bank/?v=6>；二维码图片 `gaokao-math-bank-qrcode.png` 已按 `?v=6` 生成。
-- **最终 CDN commit**（`src/build_bank.py` 的 `VIDEO_CDN_BASE`）：`52e14f8d0e4bbe17479e576f9bd833109cce2899`。
-- **线上索引哈希与本地一致**：`index.html` 为 **2,904,154 字节**，SHA-256 = `C7D18549E008B1CA2653C2F7A9D7C6048BC8549C0E7915FA704EFA02113DBFE4`。
-- **站点内容最终部署 commit**：`ade5c6d21bf668152cebd48ac2d622a5e8874fc3`（2026-12-30，GitHub Pages 已构建）；文档更新为后续提交。
+- **线上地址**：<https://xiaosiaidafeiyu.github.io/gaokao-math-bank/?v=7>；二维码图片 `gaokao-math-bank-qrcode.png` 已按 `?v=7` 生成。
+- **最终 CDN commit**（`src/build_bank.py` 的 `VIDEO_CDN_BASE`）：`c5116544cc3550e6db9708e04ec8859c6486f171`。
+- **线上索引哈希与本地一致**：`index.html` 为 **2,904,154 字节**，SHA-256 = `3E5D64F1ED55B9BA3679C37A79C47FAEB1600B985E619766F4D33A63FECAE6E5`。
+- **站点内容最终部署 commit**：`238813492f9b7b217971ca86b63bc3398bbd7006`（2026-12-30，GitHub Pages 已构建）；文档更新为后续提交。
+- **图示动画升级**：重做了 2025 Q15/Q18/Q19 与 2026 Q17/Q18/Q19 六段视频（新旧对比：新增 graph 图表/函数图/轨迹圆动画，六题均已重新合成、渲染、转码并接入）；`node src\check-video-figures.mjs` 结果为 9 段带图示、1 段 legacy（2025 Q16）。
 - **本地回归**：2025 真实点击流 52/52 通过；2025 交互 / 3D 回归 41/41 通过；2025 视频本地 QA 100 项检查通过（5/5 题，含字幕注音泄漏、1280×720、时长、章节、第二章 seek+play）；2026 离线交互回归全通过；2026 视频回归全通过（两套共 10 题元数据、五段 2026 视频均可加载 / 章节播放，10 pills）。
 - **公网测试**：2025 主流程 `PUBLIC_2025_RESULT: ALL PASSED`；2025 五题视频 `PUBLIC_2025_VIDEOS_RESULT: ALL PASSED`（5/5，全部走新 CDN commit）；2026 五段视频 `PUBLIC_EACH_RESULT: ALL PASSED`；公网索引哈希与本地一致。
-- **最终发布包**：`dist/` 共 33 个文件、46.41 MB；`gaokao-math-bank-public.zip` 约 41.18 MB。
+- **最终发布包**：`dist/` 共 33 个文件、47.47 MB；`gaokao-math-bank-public.zip` 约 42.37 MB。
 
 ---
 
@@ -378,7 +381,7 @@ node src\build.mjs
 powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 ```
 
-`make-dist.ps1` 会检查 2026 与 2025 共 10 题的 `video.mp4`、`cover.png`、`subtitles.srt`，任一缺失都会报 `Missing deployment file`。当前 10 题文件已齐全并生成最终发布包：`dist/` 共 33 个文件、46.41 MB，`gaokao-math-bank-public.zip` 约 41.18 MB。注意该脚本只检查文件是否存在，不检查视频规格；以后重渲染后务必先跑完转码，并用 `ffprobe` 确认 10 题都是 1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz 再生成发布包。另会把根目录当前的 `DEPLOY.md` 复制进 `dist/`，所以修改本文档或 `DEPLOY.md` 后要重新运行该脚本。
+`make-dist.ps1` 会检查 2026 与 2025 共 10 题的 `video.mp4`、`cover.png`、`subtitles.srt`，任一缺失都会报 `Missing deployment file`。当前 10 题文件已齐全并生成最终发布包：`dist/` 共 33 个文件、47.47 MB，`gaokao-math-bank-public.zip` 约 42.37 MB。注意该脚本只检查文件是否存在，不检查视频规格；以后重渲染后务必先跑完转码，并用 `ffprobe` 确认 10 题都是 1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz 再生成发布包。另会把根目录当前的 `DEPLOY.md` 复制进 `dist/`，所以修改本文档或 `DEPLOY.md` 后要重新运行该脚本。
 
 把 `dist/` 目录整个上传到支持 HTTPS 的静态托管，或把 ZIP 解压后上传；不要把 `index.html` 单独发到微信里点开。平台选择和上传步骤见 [DEPLOY.md](DEPLOY.md)。
 
@@ -400,7 +403,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 
 1. **精修两套试卷的视频讲稿**：十段视频均已接入；试听后如发现 edge 断句、读音不自然，修改对应题的 `lesson.json` 并重配该题即可（其他句有缓存）。
 2. **视频与交互联动**：把视频章节和交互讲解步骤对应起来，增加播放进度记忆、倍速/章节记忆，或做“先做题，再看视频”的模式。
-3. **补齐存量纯板书视频的图示**：按 [ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md) 的图示动画规范，给 2025 Q15/Q16/Q18/Q19、2026 Q17/Q18/Q19 这 7 段历史视频逐步补图；新视频已默认强制执行。
+3. **补齐最后的存量纯板书视频**：目前只剩 2025 Q16 还是纯板书视频，可按 [ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md) 的图示动画规范补图；2025 Q15/Q18/Q19 与 2026 Q17/Q18/Q19 已完成升级，新视频默认强制执行。
 4. **继续扩展年份与题型**：按 2024 等年份继续增加 `papers`；真题原文需人工核对。还可以在现有组件上补选择题、填空题和整卷视图。
 5. **给更多题型扩展渲染器**：已有 `lesson3d`、`rich`（概率图表、椭圆图、2025 的统计 / 数列 / 轨迹圆 / 三角函数交互面板、静态证明图示）和独立视频页；以后可加纯文本或新的 2D 组件。
 6. **最后才上后端**：等到需要账号同步、班级、统计时再考虑。

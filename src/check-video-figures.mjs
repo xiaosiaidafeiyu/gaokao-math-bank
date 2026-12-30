@@ -19,13 +19,7 @@ const ROOT = path.resolve(SRC_DIR, '..');
 const BANK_PATH = path.join(SRC_DIR, 'data', 'bank.json');
 
 const LEGACY_BOARD_ONLY = new Set([
-  '2026-n1-math/q17',
-  '2026-n1-math/q18',
-  '2026-n1-math/q19',
-  '2025-n1-math/q15',
   '2025-n1-math/q16',
-  '2025-n1-math/q18',
-  '2025-n1-math/q19',
 ]);
 
 const FIGURE_TYPES = new Set(['solid3d', 'plane2d', 'graph']);
