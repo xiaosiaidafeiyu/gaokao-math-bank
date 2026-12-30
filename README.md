@@ -12,6 +12,8 @@
 >
 > 站点已发布到 GitHub Pages，公开仓库是 [xiaosiaidafeiyu/gaokao-math-bank](https://github.com/xiaosiaidafeiyu/gaokao-math-bank)。在微信里请打开这个网址或扫它的二维码，不要点开 `index.html` 文件。更新时重新构建并更新仓库的 `main` 分支，GitHub Pages 会自动发布到同一网址；发布目录 `dist/`、压缩包和上传步骤见 [DEPLOY.md](DEPLOY.md)。本次发布的 CDN commit、线上索引哈希、部署 commit 与公网测试结果见第 3 节末尾的「本轮发布记录」。
 
+> **以后加新试卷：** 先按 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)** 操作。新视频默认必须带图示动画；发布前运行 `node src\check-video-figures.mjs`。
+
 ![微信二维码](gaokao-math-bank-qrcode.png)
 
 > 二维码图片：`gaokao-math-bank-qrcode.png`，已按 `?v=6` 重新生成，扫码即可打开最新版。
@@ -103,6 +105,7 @@ gaokao-math-bank/
 ├── index.html                 # 题库外壳（内联 JS/CSS/数据/公式库；视频读取 videos/ 与 videos/2025/）
 ├── README.md
 ├── DEPLOY.md                  # 手机/微信访问的发布说明（dist 里也有一份）
+├── ADD_PAPER_WORKFLOW.md      # 新试卷接入工作流程（视频图示动画规范 + 检查脚本）
 ├── dist/                      # 发布目录（由 src/make-dist.ps1 生成，可整个上传）
 ├── gaokao-math-bank-public.zip # 发布包（由 src/make-dist.ps1 生成）
 ├── package.json               # three / esbuild 依赖声明
@@ -248,6 +251,8 @@ gaokao-math-bank/
 
 ## 4. 怎么再加一道题（当前流程）
 
+> 完整、可执行的“加一整套新试卷”步骤见 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)**。本节保留现有题库的具体示例；新试卷请从该流程开始。
+
 ### A. 先准备这道题的讲解数据
 
 需要的 JSON 结构：
@@ -331,6 +336,9 @@ npm install   # 安装 three@0.160.0 与 esbuild
 
 视频生成依赖已安装的 `edu-math-video` 技能（`lesson/node_modules` 与 Playwright Chromium）、ffmpeg 和 edge-tts。两套试卷各五题均使用 `meta.style = "whiteboard"`、`meta.tts = "edge"`，不需要 Key。
 
+- **新视频的图示动画要求**：默认必须有 `figure`（`solid3d` / `plane2d` / `graph`）并至少有一个 `fig` 或 `cam` 动画动作；没有自然图形的纯代数题，在 `lesson.meta` 中写 `figurePolicy: "board-only"` 和 `figureReason` 登记豁免。完整规则和示例见 [ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)，发布前运行 `node src\check-video-figures.mjs`。当前存量纯板书视频已登记为 legacy，不强行返工；以后重做时补图即可。
+- 先跑 `--preview` 确认 `warnings`/`layout` 为零，再跑正式配音和渲染；不要直接渲染未检查的讲稿。
+
 ```powershell
 $skill = 'D:\DeepSeekHarness\workspace\.dsh\skills\edu-math-video'
 $proj  = 'D:\DeepSeekHarness\workspace\gaokao-math-bank\videos\2025\q15'   # 2026 示例为 videos\q15
@@ -392,6 +400,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 
 1. **精修两套试卷的视频讲稿**：十段视频均已接入；试听后如发现 edge 断句、读音不自然，修改对应题的 `lesson.json` 并重配该题即可（其他句有缓存）。
 2. **视频与交互联动**：把视频章节和交互讲解步骤对应起来，增加播放进度记忆、倍速/章节记忆，或做“先做题，再看视频”的模式。
-3. **继续扩展年份与题型**：按 2024 等年份继续增加 `papers`；真题原文需人工核对。还可以在现有组件上补选择题、填空题和整卷视图。
-4. **给更多题型扩展渲染器**：已有 `lesson3d`、`rich`（概率图表、椭圆图、2025 的统计 / 数列 / 轨迹圆 / 三角函数交互面板、静态证明图示）和独立视频页；以后可加纯文本或新的 2D 组件。
-5. **最后才上后端**：等到需要账号同步、班级、统计时再考虑。
+3. **补齐存量纯板书视频的图示**：按 [ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md) 的图示动画规范，给 2025 Q15/Q16/Q18/Q19、2026 Q17/Q18/Q19 这 7 段历史视频逐步补图；新视频已默认强制执行。
+4. **继续扩展年份与题型**：按 2024 等年份继续增加 `papers`；真题原文需人工核对。还可以在现有组件上补选择题、填空题和整卷视图。
+5. **给更多题型扩展渲染器**：已有 `lesson3d`、`rich`（概率图表、椭圆图、2025 的统计 / 数列 / 轨迹圆 / 三角函数交互面板、静态证明图示）和独立视频页；以后可加纯文本或新的 2D 组件。
+6. **最后才上后端**：等到需要账号同步、班级、统计时再考虑。

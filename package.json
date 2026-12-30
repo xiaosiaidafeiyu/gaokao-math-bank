@@ -1,0 +1,1 @@
+{ "name": "gaokao-math-bank", "private": true, "type": "module", "scripts": { "build": "node src/build.mjs", "check:video-figures": "node src/check-video-figures.mjs" }, "dependencies": { "three": "0.160.0" }, "devDependencies": { "esbuild": "0.28.2" } }
