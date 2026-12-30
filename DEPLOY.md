@@ -2,21 +2,22 @@
 
 ## 当前站点与本次发布
 
-- 网站地址：<https://xiaosiaidafeiyu.github.io/gaokao-math-bank/>（更新后如需避开微信缓存，请在地址后加 `?v=【发布后由队长补充】`；最终缓存参数待定）
+- 网站地址：<https://xiaosiaidafeiyu.github.io/gaokao-math-bank/?v=6>（缓存刷新参数 `?v=6`，避开微信旧缓存）
 - 发布仓库：<https://github.com/xiaosiaidafeiyu/gaokao-math-bank>
-- 二维码图片：`gaokao-math-bank-qrcode.png`（缓存参数 `?v=【发布后由队长补充】`，最终版本待定）
+- 二维码图片：`gaokao-math-bank-qrcode.png`（已按 `?v=6` 生成，扫码打开最新版）
 - 手机微信直接打开网站地址或扫码即可；**不要**点开 `index.html` 文件。
 - 以后更新：在本地重新构建并生成 `dist/`，把新的 `dist/` 内容更新到仓库 `main` 分支；GitHub Pages 会自动更新同一个网址，不需要重新发链接。
 
-### 本次发布记录（发布后由队长补充）
+### 本次发布记录（2026-12-30，最终发布已完成）
 
-- 最终 CDN commit（`src/build_bank.py` 的 `VIDEO_CDN_BASE` 所用提交）：【发布后由队长补充】
-- 线上索引哈希（线上 `index.html` 的哈希）：【发布后由队长补充】
-- 部署 commit：【发布后由队长补充】
-- 公网测试结果（两套试卷首页、2025 五题交互、2026 复核修复、10 段视频播放与章节跳转、手机视口 / 微信 UA）：【发布后由队长补充】
-- 更新后网址及二维码的缓存刷新参数 `?v=`：【发布后由队长补充】
+- 最终 CDN commit（`src/build_bank.py` 的 `VIDEO_CDN_BASE` 所用提交）：`52e14f8d0e4bbe17479e576f9bd833109cce2899`
+- 线上索引哈希与本地一致：`index.html` 为 **2,904,154 字节**，SHA-256 = `C7D18549E008B1CA2653C2F7A9D7C6048BC8549C0E7915FA704EFA02113DBFE4`
+- 站点内容最终部署 commit：`ade5c6d21bf668152cebd48ac2d622a5e8874fc3`（2026-12-30，GitHub Pages 已构建；文档更新为后续提交）
+- 公网测试结果：2025 主流程 `PUBLIC_2025_RESULT: ALL PASSED`；2025 五题视频 `PUBLIC_2025_VIDEOS_RESULT: ALL PASSED`（5/5，全部走新 CDN commit）；2026 五段视频 `PUBLIC_EACH_RESULT: ALL PASSED`；公网索引哈希与本地一致
+- 本地回归：2025 真实点击流 52/52；2025 交互 / 3D 回归 41/41；2025 视频 QA 100 项检查（5/5 题）；2026 离线交互回归与视频回归全通过
+- 更新后网址及二维码的缓存刷新参数：`?v=6`
 
-> 本文档更新时上述最终值尚未确定，以占位符标出；发布完成后由队长统一填写。
+> 以上为 2026-12-30 最终发布数据；以后再次替换视频或页面内容时，需重新走发布流程并同步更新本记录。
 
 ## 先说结论
 
@@ -55,12 +56,12 @@ videos/
 DEPLOY.md
 ```
 
-- 发布目录包含 `index.html`、`DEPLOY.md`、`.nojekyll` 和 **2026 + 2025 两套共 10 题** 的 `video.mp4`、`cover.png`、`subtitles.srt`；总大小以 `make-dist.ps1` 的实际输出为准（`dist/` 内的 `DEPLOY.md` 是根目录副本，修改本文档后需重新运行脚本才会更新）。
+- 发布目录包含 `index.html`、`DEPLOY.md`、`.nojekyll` 和 **2026 + 2025 两套共 10 题** 的 `video.mp4`、`cover.png`、`subtitles.srt`；最终发布包为 `dist/` **33 个文件、46.41 MB**，`gaokao-math-bank-public.zip` 约 **41.18 MB**（`dist/` 内的 `DEPLOY.md` 是根目录副本，修改本文档后需重新运行脚本才会更新）。
 - **2026 五题保持可用**：题目、答案、交互讲解与 `videos/q15..q19/` 下的五段白板视频仍是发布必带内容，不要改名、删除或移动到 `videos/2025/`。
 - **视频目录按试卷隔离**：`build_bank.py` 为 2026 使用 `videoRoot = "videos"`、为 2025 使用 `videoRoot = "videos/2025"`；两套试卷题号重复，**不能按 `qid` 裸匹配**，否则 2025 的 q15 会误用 2026 的 q15 视频。
-- **2025 五题**：交互已升级（Q15 条件概率 / 独立性检验切换面板、Q16 可拖动 m 的数列与 f′(−2) 求和解说、Q17 Three.js 3D 可旋转模型（外接球、异面直线角）、Q18 可拖动 Q/P 的轨迹圆与最值、Q19 可拖动相位 φ/x 的函数图象与单位圆）；五题白板教学视频的 `lesson.json`、`timeline.json`、`subtitles.srt` 已齐，时长取自 `videos/2025/qXX/timeline.json` 的 `duration`，**五题总计 851.398 秒（约 14 分 11 秒）**。文档更新时五题仍在渲染 / 转码收尾中（部分题已产出 1080p 渲染稿，`cover.png` 按题产出），不在此逐题硬编码；`make-dist.ps1` 要求 10 题文件齐全，缺任何一个都会报 `Missing deployment file`，需等全部产出后重新生成发布包。最终视频接入状态：【发布后由队长补充】。
-- **2025 视频必须先转码**：新渲染出的 2025 `video.mp4` 实测是 **1920×1080 / High / `yuvj420p`、AAC 24kHz** 的渲染稿，不是网页用的 720p 版本。发布前必须运行 `src\optimize-mobile-videos.ps1` 转成 1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz（非 720p 原片会保留为 `video-master-1080p.mp4`），并用 `ffprobe` 复核全部 10 段。`make-dist.ps1` 只检查文件是否存在，不检查视频规格，请勿跳过转码。
-- **2026 复核修复**：答案复核无误；已修复 Q19 区间平移方向、Q19 奇函数图分支缺口、Q19 讲解补充第 (3) 问①②条件、Q15 小问摘要补 45° 条件、Q16 3D 模型改真实比例并补 E/B 两侧位置校验。这些修改位于 `src/` 的数据与构建脚本中，发布前要重新运行 `build_bank.py` 与 `build.mjs` 才能进入 `index.html`。
+- **2025 五题**：交互已升级（Q15 条件概率 / 独立性检验切换面板、Q16 可拖动 m 的数列与 f′(−2) 求和解说、Q17 Three.js 3D 可旋转模型（外接球、异面直线角）、Q18 可拖动 Q/P 的轨迹圆与最值、Q19 可拖动相位 φ/x 的函数图象与单位圆）；五题白板教学视频已全部接入并可播放，`lesson.json`、`timeline.json`、`subtitles.srt`、`video.mp4`、`cover.png` 齐全。时长取自 `videos/2025/qXX/timeline.json` 的 `duration`：Q15 148.576（字幕注音泄漏修正后重渲染）+ Q16 112.732 + Q17 162.062 + Q18 199.938 + Q19 226.242 = **849.550 秒（约 14 分 10 秒）**。
+- **十段视频规格**：全部 10 段在线 MP4 已转码并复核为 **1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz**；线上视频文件合计约 **35.64 MB**（2026 约 20.50 MB + 2025 约 15.13 MB），十段在线视频合计时长 **1971.991 秒（约 32 分 52 秒）**。以后重渲染会产生 1080p 渲染稿（2025 新渲染稿实测为 1920×1080 / High / `yuvj420p`、AAC 24kHz），必须运行 `src\optimize-mobile-videos.ps1` 转码（非 720p 原片会保留为 `video-master-1080p.mp4`），并用 `ffprobe` 复核全部 10 段；`make-dist.ps1` 只检查文件是否存在，不检查视频规格，请勿跳过转码。
+- **2026 复核修复**：答案与五段视频内容本身复核无误；Q19「左/右移」修正、Q19 奇函数左支补至近 0、Q19 讲解步骤 4 加入①②条件回顾、Q15 `parts[1]` 补 45° 条件、Q16 3D 模型改真实比例并补 E/B 两侧坐标校验均已进入最终线上。以后修改这些数据时，需重新运行 `build_bank.py` 与 `build.mjs`。
 - 无需上传 `src/`、`node_modules/`、各题项目下的 `build/`、`preview.html`、`audio.wav` 等源文件或预览缓存。
 
 ## 上传步骤（任选一个平台）
@@ -97,7 +98,7 @@ DEPLOY.md
 
 1. 电脑浏览器打开 `https://你的域名/`：首页应先显示 **2026 / 2025** 两张试卷卡片。点击试卷后，应看到按知识点分类的题目卡片；点击题目后，应看到题目页和「题目 / 讲解 / 视频讲解」三个页签。
 2. 在 2026 年任意一题进入「视频讲解」，点播放，确认能听到配音、看到白板推导和画面中的字幕；五段视频均应可用。
-3. 在 2025 年五题进入「讲解」，分别检查：Q15 条件概率 / 独立性检验切换，Q16 拖动 m 与 $f'(-2)$ 求和，Q17 Three.js 模型旋转（外接球、异面直线角），Q18 拖动 Q/P 的轨迹圆与最值，Q19 拖动 φ/x 的函数图象与单位圆。进入「视频讲解」时，全部 10 段视频就绪后，2025 五题也应能播放（章节点来自各自 `timeline.json`）；若某题仍显示“待”并禁用，先查该题目录四件套与页面是否重新构建。
+3. 在 2025 年五题进入「讲解」，分别检查：Q15 条件概率 / 独立性检验切换，Q16 拖动 m 与 $f'(-2)$ 求和，Q17 Three.js 模型旋转（外接球、异面直线角），Q18 拖动 Q/P 的轨迹圆与最值，Q19 拖动 φ/x 的函数图象与单位圆。2025 五题视频均已接入，进入「视频讲解」应能播放（章节点来自各自 `timeline.json`）；以后若某题仍显示“待”并禁用，先查该题目录四件套与页面是否重新构建。
 4. 查看视频地址，例如 `https://你的域名/videos/q15/video.mp4`（2026 Q15）与 `https://你的域名/videos/2025/q15/video.mp4`（2025 Q15），均应返回 200 并支持 Range 分段请求（常见静态托管都支持）。
 5. 在手机微信里打开同一链接，再测试视频播放。若微信内置浏览器有异常，可先点右上角菜单选择「在浏览器中打开」做对照。
 6. 确认发布目录里 **2026 的** `videos/q15..q19/` 与 **2025 的** `videos/2025/q15..q19/` 共 10 题的 `video.mp4`、`cover.png`、`subtitles.srt` 都在；缺任何一个，`make-dist.ps1` 都会拒绝生成发布包。
@@ -107,8 +108,8 @@ DEPLOY.md
 - **点开 HTML 文件，只能看到预览 / 按钮没反应**：这是文件预览，不是网站；必须用部署后的 HTTPS 网址。
 - **页面能开，但视频不能播放**：先确认 `videos/q15..q19/`（2026）和 `videos/2025/q15..q19/`（2025）的 `video.mp4`、`cover.png`、`subtitles.srt` 已和 `index.html` 一起部署，目录层级不要改；再检查视频链接能否直接打开。
 - **手机端视频不全屏 / 被切成小窗**：视频现已加入 `playsinline`、`webkit-playsinline`、`x5-playsinline`、`x5-video-player-type="h5"`、`x5-video-player-fullscreen="true"`，微信内尽量使用 H5 内联播放；不同微信版本表现可能略有差异，仍可点视频控件进入全屏。
-- **更新后看到旧页面**：微信可能缓存页面，重新发送带 `?v=【发布后由队长补充】` 的链接或清理缓存再试；重新部署时确保覆盖了旧的 `index.html` 和两套试卷的视频目录。
-- **二维码**：项目根目录的 `gaokao-math-bank-qrcode.png` 可作为微信扫码入口（缓存参数 `?v=【发布后由队长补充】`，最终版本待定）；拿到新 HTTPS 地址后也可用任意二维码工具重新生成。
+- **更新后看到旧页面**：微信可能缓存页面，重新发送带 `?v=6` 的链接或清理缓存再试；重新部署时确保覆盖了旧的 `index.html` 和两套试卷的视频目录。
+- **二维码**：项目根目录的 `gaokao-math-bank-qrcode.png` 已按 `?v=6` 生成，可作为微信扫码入口；拿到新 HTTPS 地址后也可用任意二维码工具重新生成。
 
 ## 以后如何重新生成发布包
 
@@ -127,5 +128,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 
 - `build.mjs` 只打包 `index.html`；视频目录不会被打包进 `index.html`，部署时必须带上 `videos/` 与 `videos/2025/`。
 - 若改了 2025 的讲解或 3D 数据，构建顺序是：`src\build_2025_rich.py` → `src\build_2025_q17.py` → `src\build_bank.py` → `node src\build.mjs`；`build_2025_q17.py` 复用 `build_2025_rich.py` 的讲解步骤，必须在后一条命令之后再执行。
-- 发布包生成前，用 `ffprobe` 确认 2025 五题都已是 1280×720 / `yuv420p`；`make-dist.ps1` 不检查规格，只检查文件存在。
-- 根目录的 `README.md` 与 `DEPLOY.md` 修改后，重新运行 `make-dist.ps1` 才会把最新 `DEPLOY.md` 复制进 `dist/`；最终 CDN commit、线上索引哈希、部署 commit 与公网测试结果仍待发布后由队长补充。
+- 若更换了视频文件，需同步更新 `src/build_bank.py` 的 `VIDEO_CDN_BASE` 为包含新视频的提交（本次为 `52e14f8d0e4bbe17479e576f9bd833109cce2899`），再执行 `build_bank.py`、`build.mjs`、`make-dist.ps1` 并重新部署；否则线上仍会优先播放旧 CDN 视频。
+- 发布包生成前，用 `ffprobe` 确认全部 10 题都是 1280×720 / H.264 Main / `yuv420p` / AAC 44.1kHz；`make-dist.ps1` 不检查规格，只检查文件存在。
+- 根目录的 `README.md` 与 `DEPLOY.md` 修改后，重新运行 `make-dist.ps1` 才会把最新 `DEPLOY.md` 复制进 `dist/`；本次最终 CDN commit、线上索引哈希、部署 commit、发布包大小与公网测试结果已记录在文首「本次发布记录」。
