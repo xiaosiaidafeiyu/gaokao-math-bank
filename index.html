@@ -3091,7 +3091,7 @@ select:focus-visible {
             }
           },
           "video": {
-            "src": "videos/q15/video.mp4",
+            "src": "videos/q15/video.mp4?v=1798610027",
             "poster": "videos/q15/cover.png",
             "subtitles": "videos/q15/subtitles.srt",
             "duration": 196.016,
@@ -3427,7 +3427,7 @@ select:focus-visible {
             }
           },
           "video": {
-            "src": "videos/q16/video.mp4",
+            "src": "videos/q16/video.mp4?v=1798610043",
             "poster": "videos/q16/cover.png",
             "subtitles": "videos/q16/subtitles.srt",
             "duration": 164.303,
@@ -3524,7 +3524,7 @@ select:focus-visible {
             }
           },
           "video": {
-            "src": "videos/q17/video.mp4",
+            "src": "videos/q17/video.mp4?v=1798610064",
             "poster": "videos/q17/cover.png",
             "subtitles": "videos/q17/subtitles.srt",
             "duration": 202.862,
@@ -3650,7 +3650,7 @@ select:focus-visible {
             }
           },
           "video": {
-            "src": "videos/q18/video.mp4",
+            "src": "videos/q18/video.mp4?v=1798610086",
             "poster": "videos/q18/cover.png",
             "subtitles": "videos/q18/subtitles.srt",
             "duration": 216.992,
@@ -3771,7 +3771,7 @@ select:focus-visible {
             }
           },
           "video": {
-            "src": "videos/q19/video.mp4",
+            "src": "videos/q19/video.mp4?v=1798610122",
             "poster": "videos/q19/cover.png",
             "subtitles": "videos/q19/subtitles.srt",
             "duration": 342.268,
@@ -7713,15 +7713,14 @@ void main() {
         <div class="pending-actions">
           <button class="cta-primary" id="back-to-question" type="button">\u8FD4\u56DE\u9898\u76EE</button>
         </div>
-      </div>`;return}let n=Array.isArray(t.chapters)?t.chapters:[],s=n.map((f,p)=>{let g=Math.max(0,Number(f.at)||0),_=f.short||`\u7247\u6BB5 ${p+1}`,m=f.title&&f.title!==_?`<small>${me(f.title)}</small>`:"";return`<button class="video-chapter${p===0?" is-active":""}" type="button" data-time="${g}">
-      <span class="video-chapter-time">${Cm(g)}</span>
-      <span class="video-chapter-copy"><strong>${me(_)}</strong>${m}</span>
+      </div>`;return}let n=Array.isArray(t.chapters)?t.chapters:[],s=n.map((c,f)=>{let p=Math.max(0,Number(c.at)||0),g=c.short||`\u7247\u6BB5 ${f+1}`,_=c.title&&c.title!==g?`<small>${me(c.title)}</small>`:"";return`<button class="video-chapter${f===0?" is-active":""}" type="button" data-time="${p}">
+      <span class="video-chapter-time">${Cm(p)}</span>
+      <span class="video-chapter-copy"><strong>${me(g)}</strong>${_}</span>
     </button>`}).join(""),r=`${i.year}${i.paper}-${i.subject}-\u7B2C${e.number}\u9898-\u8BB2\u89E3.mp4`,o='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.1A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>';Je.body.innerHTML=`
     <div class="video-layout">
       <section class="video-main" aria-label="\u7B2C ${me(e.number)} \u9898\u89C6\u9891\u8BB2\u89E3">
         <div class="video-frame">
-          <video id="lesson-video" controls preload="metadata" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" poster="${me(t.poster)}" aria-label="\u7B2C ${me(e.number)} \u9898\u89C6\u9891\u8BB2\u89E3">
-            <source src="${me(t.src)}" type="video/mp4">
+          <video id="lesson-video" controls preload="metadata" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" src="${me(t.src)}" poster="${me(t.poster)}" aria-label="\u7B2C ${me(e.number)} \u9898\u89C6\u9891\u8BB2\u89E3">
             \u4F60\u7684\u6D4F\u89C8\u5668\u4E0D\u652F\u6301 HTML5 \u89C6\u9891\u64AD\u653E\uFF0C\u8BF7\u4F7F\u7528\u4E0B\u65B9\u6309\u94AE\u4E0B\u8F7D MP4\u3002
           </video>
           <div class="video-fallback" id="video-fallback" hidden>
@@ -7772,7 +7771,7 @@ void main() {
           </div>
         </div>
       </aside>
-    </div>`;let a=document.getElementById("lesson-video");js=a;let l=Array.from(Je.body.querySelectorAll(".video-chapter")),h=()=>{let f=0;l.forEach((p,g)=>{a.currentTime+.1>=Number(p.dataset.time)&&(f=g)}),l.forEach((p,g)=>p.classList.toggle("is-active",g===f))};l.forEach(f=>{f.addEventListener("click",()=>{let p=Number(f.dataset.time);if(!Number.isFinite(p))return;a.currentTime=p,h();let g=a.play();g&&g.catch&&g.catch(()=>{})})}),a.addEventListener("timeupdate",h),a.addEventListener("seeked",h);let u=()=>{a.hidden=!0;let f=document.getElementById("video-fallback");f&&(f.hidden=!1)};a.addEventListener("error",u);let c=a.querySelector("source");c&&c.addEventListener("error",u),a.error&&u()}function Xm(){Ks&&(Ks.destroy(),Ks=null)}function qm(){if(js){try{js.pause()}catch{}js=null}}function Ym(i){let{paper:e,question:t}=Dm(i);Xm(),qm(),Om(t),document.title=`\u7B2C ${t.number} \u9898 \xB7 ${t.title} \xB7 ${e.name} | ${It.meta.siteName}`,zm(i),km(i),Hm(e,t,i.mode),i.mode==="explain"?Gm(e,t):i.mode==="video"?Wm(e,t):Vm(e,t)}function Kl(){let i=Nm();pt&&pt.paperId===i.paperId&&pt.qId===i.qId&&pt.mode===i.mode||(pt=i,Ym(i))}function Vn(i,e,t){Um({paperId:i,qId:e,mode:t})}Je.brandHome.addEventListener("click",()=>{let i=Zl();Vn(i.paperId,i.qId,"question")});Je.nav.addEventListener("click",i=>{let e=i.target.closest(".nav-q");e&&Vn(e.dataset.paper,e.dataset.qid,"question")});Je.workspace.addEventListener("click",i=>{let e=i.target.closest(".mode-tab");if(e&&pt){Vn(pt.paperId,pt.qId,e.dataset.mode);return}if(i.target.closest("#back-to-question")&&pt){Vn(pt.paperId,pt.qId,"question");return}if(i.target.closest("#start-explain")&&pt){Vn(pt.paperId,pt.qId,"explain");return}i.target.closest("#start-video")&&pt&&Vn(pt.paperId,pt.qId,"video")});Je.mobile.addEventListener("change",i=>{if(i.target.id!=="mobile-q-select")return;let[e,t]=i.target.value.split("|");e&&t&&Vn(e,t,"question")});window.addEventListener("hashchange",Kl);Bm();Kl();})();
+    </div>`;let a=document.getElementById("lesson-video");js=a;let l=Array.from(Je.body.querySelectorAll(".video-chapter")),h=()=>{let c=0;l.forEach((f,p)=>{a.currentTime+.1>=Number(f.dataset.time)&&(c=p)}),l.forEach((f,p)=>f.classList.toggle("is-active",p===c))};l.forEach(c=>{c.addEventListener("click",()=>{let f=Number(c.dataset.time);if(!Number.isFinite(f))return;a.currentTime=f,h();let p=a.play();p&&p.catch&&p.catch(()=>{})})}),a.addEventListener("timeupdate",h),a.addEventListener("seeked",h);let u=()=>{a.hidden=!0;let c=document.getElementById("video-fallback");c&&(c.hidden=!1)};a.addEventListener("error",u),a.error&&u()}function Xm(){Ks&&(Ks.destroy(),Ks=null)}function qm(){if(js){try{js.pause()}catch{}js=null}}function Ym(i){let{paper:e,question:t}=Dm(i);Xm(),qm(),Om(t),document.title=`\u7B2C ${t.number} \u9898 \xB7 ${t.title} \xB7 ${e.name} | ${It.meta.siteName}`,zm(i),km(i),Hm(e,t,i.mode),i.mode==="explain"?Gm(e,t):i.mode==="video"?Wm(e,t):Vm(e,t)}function Kl(){let i=Nm();pt&&pt.paperId===i.paperId&&pt.qId===i.qId&&pt.mode===i.mode||(pt=i,Ym(i))}function Vn(i,e,t){Um({paperId:i,qId:e,mode:t})}Je.brandHome.addEventListener("click",()=>{let i=Zl();Vn(i.paperId,i.qId,"question")});Je.nav.addEventListener("click",i=>{let e=i.target.closest(".nav-q");e&&Vn(e.dataset.paper,e.dataset.qid,"question")});Je.workspace.addEventListener("click",i=>{let e=i.target.closest(".mode-tab");if(e&&pt){Vn(pt.paperId,pt.qId,e.dataset.mode);return}if(i.target.closest("#back-to-question")&&pt){Vn(pt.paperId,pt.qId,"question");return}if(i.target.closest("#start-explain")&&pt){Vn(pt.paperId,pt.qId,"explain");return}i.target.closest("#start-video")&&pt&&Vn(pt.paperId,pt.qId,"video")});Je.mobile.addEventListener("change",i=>{if(i.target.id!=="mobile-q-select")return;let[e,t]=i.target.value.split("|");e&&t&&Vn(e,t,"question")});window.addEventListener("hashchange",Kl);Bm();Kl();})();
 /*! Bundled license information:
 
 three/build/three.module.js:
