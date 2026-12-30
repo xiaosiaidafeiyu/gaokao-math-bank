@@ -1,5 +1,12 @@
 # 手机 / 微信访问部署说明
 
+## 当前已发布
+
+- 网站地址：<https://xiaosiaidafeiyu.github.io/gaokao-math-bank/>
+- 发布仓库：<https://github.com/xiaosiaidafeiyu/gaokao-math-bank>
+- 手机微信直接打开网站地址或扫码即可；**不要**点开 `index.html` 文件。
+- 以后更新：在本地重新构建并生成 `dist/`，把新的 `dist/` 内容更新到仓库 `main` 分支；GitHub Pages 会自动更新同一个网址，不需要重新发链接。
+
 ## 先说结论
 
 这是一个**静态网站**，不是微信文件或小程序。手机微信里要直接打开使用，需要：
