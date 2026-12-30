@@ -35,7 +35,7 @@ videos/
 DEPLOY.md
 ```
 
-整个发布目录约 57 MB。无需上传 `src/`、`node_modules/`、`videos/*/build`、`preview.html` 等源文件或预览缓存。
+整个发布目录约 27 MB。无需上传 `src/`、`node_modules/`、`videos/*/build`、`preview.html` 等源文件或预览缓存。
 
 ## 上传步骤（任选一个平台）
 
@@ -79,7 +79,7 @@ DEPLOY.md
 
 - **点开 HTML 文件，只能看到预览 / 按钮没反应**：这是文件预览，不是网站；必须用部署后的 HTTPS 网址。
 - **页面能开，但视频不能播放**：先确认 `videos/q15/video.mp4` 等文件已经和 `index.html` 一起部署，目录层级不要改；再检查视频链接能否直接打开。
-- **手机端视频不全屏 / 被切成小窗**：视频现已加入 `playsinline`、`webkit-playsinline`、`x5-playsinline`，微信内尽量内联播放；不同微信版本表现可能略有差异，仍可点视频控件进入全屏。
+- **手机端视频不全屏 / 被切成小窗**：视频现已加入 `playsinline`、`webkit-playsinline`、`x5-playsinline`、`x5-video-player-type="h5"`、`x5-video-player-fullscreen="true"`，微信内尽量使用 H5 内联播放；不同微信版本表现可能略有差异，仍可点视频控件进入全屏。
 - **更新后看到旧页面**：微信可能缓存页面，重新发送链接或清理缓存再试；重新部署时确保覆盖了旧的 `index.html` 和视频。
 - **二维码**：拿到 HTTPS 地址后可用任意二维码工具生成；微信扫一扫即可打开。
 
