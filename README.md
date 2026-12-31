@@ -12,7 +12,7 @@
 >
 > 站点已发布到 GitHub Pages，公开仓库是 [xiaosiaidafeiyu/gaokao-math-bank](https://github.com/xiaosiaidafeiyu/gaokao-math-bank)。在微信里请打开这个网址或扫它的二维码，不要点开 `index.html` 文件。更新时重新构建并更新仓库的 `main` 分支，GitHub Pages 会自动发布到同一网址；发布目录 `dist/`、压缩包和上传步骤见 [DEPLOY.md](DEPLOY.md)。本次发布的 CDN commit、线上索引哈希、部署 commit 与公网测试结果见第 3 节末尾的「本轮发布记录」。
 
-> **以后加新试卷：** 先按 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)** 操作。新视频默认必须带图示动画；发布前运行 `node src\check-video-figures.mjs`。
+> **以后更新试卷：** 在 DSH 里直接说「按试卷更新工作流，……」，会调用本机技能 `gaokao-math-bank-update`；人工查阅用 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)**。新视频默认必须带图示动画；发布前运行 `node src\check-video-figures.mjs`。
 
 ![微信二维码](gaokao-math-bank-qrcode.png)
 
@@ -107,7 +107,7 @@ gaokao-math-bank/
 ├── index.html                 # 题库外壳（内联 JS/CSS/数据/公式库；视频读取 videos/ 与 videos/2025/）
 ├── README.md
 ├── DEPLOY.md                  # 手机/微信访问的发布说明（dist 里也有一份）
-├── ADD_PAPER_WORKFLOW.md      # 新试卷接入工作流程（视频图示动画规范 + 检查脚本）
+├── ADD_PAPER_WORKFLOW.md      # 试卷更新工作流（启动方式、阶段门槛、视频图示规范、发布与检查）
 ├── dist/                      # 发布目录（由 src/make-dist.ps1 生成，可整个上传）
 ├── gaokao-math-bank-public.zip # 发布包（由 src/make-dist.ps1 生成）
 ├── package.json               # three / esbuild 依赖声明
@@ -254,7 +254,7 @@ gaokao-math-bank/
 
 ## 4. 怎么再加一道题（当前流程）
 
-> 完整、可执行的“加一整套新试卷”步骤见 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)**。本节保留现有题库的具体示例；新试卷请从该流程开始。
+> 完整、可执行的“更新试卷 / 加一整套新试卷”工作流见 **[ADD_PAPER_WORKFLOW.md](ADD_PAPER_WORKFLOW.md)**。本节保留现有题库的具体示例；新试卷请从该流程开始。
 
 ### A. 先准备这道题的讲解数据
 

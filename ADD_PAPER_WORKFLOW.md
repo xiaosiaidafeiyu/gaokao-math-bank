@@ -1,21 +1,59 @@
-# 新试卷接入工作流程
+# 试卷更新工作流
 
-> 适用场景：用户再发来一套高考数学试卷（如 2024 年新课标Ⅰ卷），需要把它做成和现有
-> 2025、2026 两套试卷一样可用的网页：**首页选试卷 → 试卷页按知识点选题 → 题目 → 交互讲解 / 视频讲解**。
+> 适用场景：新增一整套高考数学试卷、给已有试卷补题 / 改题面 / 改答案、只重做视频，或重新发布题库。
+> 交付形态保持不变：**首页选试卷 → 试卷页按知识点选题 → 题目 → 交互讲解 / 视频讲解**。
+>
+> **在 DSH 里直接说「按试卷更新工作流，……」，就会加载本机技能 `gaokao-math-bank-update`。**
+> 本文件是完整操作手册，技能里是精简后的执行规则；具体实现细节仍以本文件为准。
 
-这份文档把一次“加一整套试卷”的重复动作固定下来，尤其是 **视频讲解默认必须带图示动画**。
-以后新增内容先按本流程走，最后用检查脚本和回归测试验证，再发布。
+## 0. 工作流怎么用
 
----
+### 0.1 你只需要准备三件事
 
-## 0. 一句话流程
+1. **材料**：试卷 `.docx` / PDF / 清晰题目图片；如果有答案或解析，一起给。
+2. **范围**：年份、卷别、要收录的题号范围，以及是“完整接入”还是“只改某题 / 只重做视频”。
+3. **是否上线**：说“做完更新到网页”就按完整发布流程走；只说“先做本地”则停在本地验证，不发布。
 
-1. 读卷、核对题面与答案；
-2. 按题型做交互讲解（3D 或可操作面板）；
-3. 写白板视频讲稿，**每题加图示动画**，预览确认后渲染；
-4. 把视频放到该试卷独立的 `videoRoot`，接入题库；
-5. 本地回归 → 转 720p → 打包 → 更新 CDN → 发布 → 公网回归；
-6. 更新 README、DEPLOY、二维码缓存参数。
+常用信息可以合并成一句话；缺什么材料或缺什么范围，助手会先问清楚。
+
+### 0.2 可直接复制的启动方式
+
+**新增整套试卷：**
+
+> 按「试卷更新工作流」，把附件里的 **2024 年新课标Ⅰ卷** 接入题库：题号 15–19，交互讲解和带图示动画的白板视频都做，完成回归后发布到 GitHub Pages，给我新链接和二维码。
+
+**只重做某题视频：**
+
+> 按「试卷更新工作流」，只重做 **2025 Q16** 的视频，补一个数列 / 部分和图示，接入题库并更新网页。
+
+**只改题面、答案或摘要：**
+
+> 按「试卷更新工作流」，修订 **2025 Q18** 的小问摘要（漏了条件）；改完重新构建并上线。先告诉我现有视频的口播是否还一致。
+
+不想记格式也没关系：发来试卷或题目，说一句“更新试卷”即可。助手会先判断属于哪种任务，再按下面的阶段执行。
+
+### 0.3 阶段与通过条件
+
+| 阶段 | 主要工作 | 通过条件 |
+|---|---|---|
+| 0 范围和基线 | 明确任务，记录当前发布状态，建任务清单 | 范围、输入、是否上线都清楚 |
+| 1 读卷核对 | 提取题面、图片/公式、表格；与原卷和独立解析核对 | 题干、条件、小问、答案一致；差异有记录 |
+| 2 题库数据 | 在 `src/build_bank.py` 接入 `papers[]` 和题目元数据 | 题目、parts、viewer/video 字段完整，能重建 |
+| 3 交互讲解 | 选择已有 viewer 类型或实现新面板 | 每一步能切换，面板真的可操作，条件不漏 |
+| 4 视频 | 写讲稿、加图示、预览、配音、渲染、转码 | warnings/layout 清零；图示策略通过；规格和时长正确 |
+| 5 接入与本地 QA | 接入视频四件套，构建，适配并运行测试 | 本地流程、交互、视频测试全部通过，无控制台错误 |
+| 6 两阶段发布 | 先发布视频提交，再更新 CDN 并发布页面 | 线上索引哈希一致，新视频走新 CDN，公网测试通过 |
+| 7 文档与收尾 | 更新记录、新 `?v=`、二维码，同步文档 | 文档无旧版本残留；二维码指向新地址；线上文档一致 |
+
+### 0.4 必须先确认或暂停的情况
+
+- 题面公式缺失、题号对不上、不同来源答案不一致；
+- 改了答案或条件，而现有视频口播、字幕或交互步骤仍按旧内容讲解；
+- 题目需要新的交互组件、额外素材或外部数据；
+- 本地测试或公网验证失败，原因还没解决；
+- 用户没有说“上线”，但任务需要部署或更换仓库内容。
+
+遇到这些情况，先说明问题和影响，再让用户选择；不能悄悄改题、跳过检查或把计划当成完成。
 
 ---
 
@@ -192,6 +230,58 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\optimize-mobile-videos.p
 - CDN：视频优先走 Gcore/jsDelivr。新增视频后，先把含视频的提交发布到 GitHub，得到提交号；把 `src/build_bank.py` 的 `VIDEO_CDN_BASE` 更新到这个提交，再重新构建/发布。视频未 Ready 的题会自动显示“视频待补充”，不会出现死链；发布前用检查脚本确保新题视频不缺四件套。
 - 换音色/换风格同样走本流程：改配置 → 重新配音 → 重新渲染 → 转码 → 接入 → 发布；不能只替换现有 MP4 的音轨，因为字幕已烧录、章节时间按配音长度计算。
 
+### 4.1 发布上线（两阶段：先视频提交，再页面）
+
+发布脚本和 GitHub 凭据放在项目外，不要复制进 `dist/`：
+
+- 部署脚本：`D:\DeepSeekHarness\workspace\.deploy\deploy_github.mjs`
+- 文档同步脚本：`D:\DeepSeekHarness\workspace\.deploy\sync_repo_docs.mjs`
+- gh：`D:\DeepSeekHarness\workspace\.deploy\gh\extract\bin\gh.exe`
+- `GH_CONFIG_DIR=D:\DeepSeekHarness\workspace\.deploy\gh-config`
+
+`deploy_github.mjs` 只把 `dist/` 作为提交内容（用 `base_tree` 保留仓库其他根文件）；它**不会**更新 README、DEPLOY、工作流文档和二维码。发布前先完成本地测试，再按下面顺序执行：
+
+```powershell
+$py = 'D:\DeepSeekHarness\home\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+$env:PYTHONPATH = 'D:\DeepSeekHarness\workspace\.py-libs'
+$env:PYTHONUTF8 = '1'
+$gh = 'D:\DeepSeekHarness\workspace\.deploy\gh\extract\bin\gh.exe'
+$env:GH_CONFIG_DIR = 'D:\DeepSeekHarness\workspace\.deploy\gh-config'
+$token = (& $gh auth token 2>$null).Trim()
+if (-not $token) { throw 'gh 未登录，先完成 GitHub 授权' }
+
+# 阶段一：把包含新视频的提交发布到 GitHub Pages
+& $py 'src\build_bank.py'
+node src\build.mjs
+powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
+$env:GH_DEPLOY_TOKEN = $token
+node 'D:\DeepSeekHarness\workspace\.deploy\deploy_github.mjs' *> 'D:\DeepSeekHarness\workspace\.deploy\deploy-phase1.log'
+# 从日志读取 “updated branch main <commit1>”；这一步不要求页面的 CDN 已是新版
+```
+
+把 `src/build_bank.py` 的 `VIDEO_CDN_BASE` 更新为
+`https://gcore.jsdelivr.net/gh/xiaosiaidafeiyu/gaokao-math-bank@<commit1>`（`<commit1>` 是阶段一的提交号），然后重新构建并发布阶段二：
+
+```powershell
+& $py 'src\build_bank.py'
+node src\build.mjs
+# 记录 index.html 的字节数与 SHA-256
+powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
+$env:GH_DEPLOY_TOKEN = $token
+node 'D:\DeepSeekHarness\workspace\.deploy\deploy_github.mjs' *> 'D:\DeepSeekHarness\workspace\.deploy\deploy-phase2.log'
+# 从日志读取 “updated branch main <commit2>”；等待脚本轮询到 Pages built
+```
+
+发布后不能只看脚本打印 `DONE`：
+
+1. 用 `curl` 下载公网 `?v=<新版本>` 的 `index.html`，比对 SHA-256，确认包含新的 CDN 提交；
+2. 跑公网主流程与视频回归，确认新视频真的从 CDN 加载并能播放 / 跳章节；
+3. 再更新文档与二维码。若这次没有视频文件变化，可以做一次页面发布，但先确认当前 `VIDEO_CDN_BASE` 指向包含现有视频的提交。
+
+每发布一次，缓存参数递增（当前 `?v=7`，下一轮 `?v=8`），网址和二维码一起换。
+
+---
+
 ## 5. 必跑的检查
 
 ```powershell
@@ -212,7 +302,43 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 - 公网重新验证：首页、新试卷、新视频、旧视频都可用；线上索引哈希与本地一致；必要时增加 `?v=` 缓存版本并重生成二维码；
 - 更新 README、DEPLOY 的发布记录，不留“发布后由队长补充”之类占位符。
 
-## 6. 每一步的产物（便于检查有没有漏）
+### 5.1 当前可参考的回归脚本
+
+`.tmp/` 和 `.deploy/` 里已有针对当前两套卷的脚本：
+
+| 范围 | 脚本 | 当前覆盖 |
+|---|---|---|
+| 2025 点击流 | `.tmp\test_2025_clickflow.mjs` | 52 项 |
+| 2025 交互 / 3D | `.tmp\test_2025_interactive.mjs` | 41 项 |
+| 2025 视频 | `.tmp\test_2025_videos.mjs --require-all` | 5 题、100 项 |
+| 2026 离线交互 | `.tmp\test_final3.mjs` | 交互与页面回归 |
+| 2026 视频 | `.tmp\test_video.mjs` | 十题元数据、2026 五题视频 |
+| 公网 2025 主流程 | `.deploy\test_public_2025.mjs` | 公开页面与流程 |
+| 公网 2025 视频 | `.deploy\test_public_2025_videos.mjs` | 5 题公网视频 |
+| 公网 2026 视频 | `.deploy\test_public_videos_each.mjs` | 5 题公网视频 |
+
+这些脚本写死了年份、路径、题数、时长、章节数或页面文案。**新增一套卷后，复制一份并改成新路径；因新增内容改变的期望值要同步改成真实值，不能为了通过而删断言。** 新增试卷也可能改变“共几套卷 / 共几题”的页面计数，需要重新核对相关测试。
+
+## 6. 常见坑与安全边界
+
+- **不要重跑一次性脚本**：`.tmp\upgrade_video_figures.py` 和 `.tmp\build_2025_video_lessons.py` 是为当时状态写的，重跑可能重复插入动作或覆盖后来的图示。改现有视频时，对当前 `lesson.json` 做增量编辑。
+- **两个脚本的试卷列表是手写的**：`src\optimize-mobile-videos.ps1` 和 `src\make-dist.ps1` 的 `$groups` 目前只含 2026、2025；新卷必须先加进去，否则转码和打包会漏掉它。
+- **不要沿用旧 CDN 提交**：只要视频有变化，`VIDEO_CDN_BASE` 必须指向包含新视频的阶段一提交，否则页面会继续播放旧 CDN 视频。页面线上哈希一致，不代表视频 CDN 已更新。
+- **部署脚本和文档同步是两件事**：`deploy_github.mjs` 只发布 `dist/`；README、DEPLOY、工作流文档、二维码要单独同步。同步可以用：
+
+  ```powershell
+  $env:GH_DEPLOY_TOKEN = $token
+  node 'D:\DeepSeekHarness\workspace\.deploy\sync_repo_docs.mjs'
+  ```
+
+  脚本只创建一份文档/二维码提交，不替换 `index.html` 或视频。同步后等 GitHub Pages 重建，再分别核对线上文档和索引的 SHA-256。
+
+- **改完文档要重新打包**：`make-dist.ps1` 会复制当前的 `DEPLOY.md` 到 `dist/`；所以更新 README / DEPLOY 后要重新运行它，ZIP 才包含最新文档（这一步不改变 `index.html`）。
+- **二维码也要换版本**：当前二维码已经指向 `?v=7`。以后发布递增缓存参数并重新生成二维码，否则微信用户可能仍看到旧页面。
+- **图示策略不接受“以后补”**：新视频要么有 `figure` 且有 `fig` / `cam` 动作，要么在 `lesson.meta` 写明 `figurePolicy: "board-only"` 和 `figureReason`。当前只有 2025 Q16 是 legacy 纯板书。
+- **不要把失败说成通过**：渲染失败、版式检查非零、视频时长不一致、本地或公网测试失败都算未完成；保留日志并说明卡点。
+
+## 7. 每一步的产物（便于检查有没有漏）
 
 | 阶段 | 产物 |
 |---|---|
@@ -224,7 +350,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 | 测试 | 点击流、交互、视频 QA、公网脚本（`.tmp/`、`.deploy/`） |
 | 发布 | `dist/`、`gaokao-math-bank-public.zip`、新 `?v=` 二维码与 README/DEPLOY 记录 |
 
-## 7. 当前图示覆盖与存量说明
+## 8. 当前图示覆盖与存量说明
 
 到 2026-12-30，10 段视频中 9 段已带图示动画：
 
