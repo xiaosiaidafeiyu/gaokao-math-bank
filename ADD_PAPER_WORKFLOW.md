@@ -111,7 +111,7 @@
 
 - 2026：`videos/q15/`；`videoRoot = "videos"`
 - 2025：`videos/2025/q15/`；`videoRoot = "videos/2025"`
-- 以后新增 2024：`videos/2024/q15/`；`videoRoot = "videos/2024"`
+- 2024：`videos/2024/q15/`；`videoRoot = "videos/2024"`
 
 题号在不同年份会重复（都有 q15–q19），**不能只按 qid 找视频**；`build_bank.py` 用 `paper.videoRoot` 定位。
 
@@ -137,7 +137,7 @@
   node src\check-video-figures.mjs
   ```
 
-  它会列出每段视频的图示类型、`fig/cam` 动画动作数量；**没有图示且没有登记豁免的新视频会直接报错**。2025 Q15/Q18/Q19 与 2026 Q17/Q18/Q19 已按本流程补上图示动画；目前仅 2025 Q16 仍在 `LEGACY_BOARD_ONLY` 中登记为历史纯板书视频。
+  它会列出每段视频的图示类型、`fig/cam` 动画动作数量；**没有图示且没有登记豁免的新视频会直接报错**。2025 Q15/Q18/Q19、2026 Q17/Q18/Q19 与 2024 Q15–Q19 已按本流程补上图示动画；目前仅 2025 Q16 仍在 `LEGACY_BOARD_ONLY` 中登记为历史纯板书视频。
 
 ### 3.2 三种 figure 的最小写法
 
@@ -278,7 +278,7 @@ node 'D:\DeepSeekHarness\workspace\.deploy\deploy_github.mjs' *> 'D:\DeepSeekHar
 2. 跑公网主流程与视频回归，确认新视频真的从 CDN 加载并能播放 / 跳章节；
 3. 再更新文档与二维码。若这次没有视频文件变化，可以做一次页面发布，但先确认当前 `VIDEO_CDN_BASE` 指向包含现有视频的提交。
 
-每发布一次，缓存参数递增（当前 `?v=7`，下一轮 `?v=8`），网址和二维码一起换。
+每发布一次，缓存参数递增（当前 `?v=8`，下一轮 `?v=9`），网址和二维码一起换。
 
 ---
 
@@ -304,17 +304,21 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 
 ### 5.1 当前可参考的回归脚本
 
-`.tmp/` 和 `.deploy/` 里已有针对当前两套卷的脚本：
+`.tmp/` 和 `.deploy/` 里已有针对当前三套卷的脚本：
 
 | 范围 | 脚本 | 当前覆盖 |
 |---|---|---|
 | 2025 点击流 | `.tmp\test_2025_clickflow.mjs` | 52 项 |
 | 2025 交互 / 3D | `.tmp\test_2025_interactive.mjs` | 41 项 |
 | 2025 视频 | `.tmp\test_2025_videos.mjs --require-all` | 5 题、100 项 |
+| 2024 数据 / 交互 | `.tmp\test_2024_data.mjs`、`.tmp\check_2024_ui.mjs` | 三套 15 题元数据；2024 桌面+390px 交互 |
+| 2024 视频 | `.tmp\test_2024_videos.mjs --require-all` | 5 题、100 项 |
 | 2026 离线交互 | `.tmp\test_final3.mjs` | 交互与页面回归 |
-| 2026 视频 | `.tmp\test_video.mjs` | 十题元数据、2026 五题视频 |
+| 2026 视频 | `.tmp\test_video.mjs` | 十五题元数据、2026 五题视频 |
 | 公网 2025 主流程 | `.deploy\test_public_2025.mjs` | 公开页面与流程 |
 | 公网 2025 视频 | `.deploy\test_public_2025_videos.mjs` | 5 题公网视频 |
+| 公网 2024 主流程 | `.deploy\test_public_2024.mjs` | 公开首页/试卷/交互面板 |
+| 公网 2024 视频 | `.deploy\test_public_2024_videos.mjs` | 5 题公网视频 |
 | 公网 2026 视频 | `.deploy\test_public_videos_each.mjs` | 5 题公网视频 |
 
 这些脚本写死了年份、路径、题数、时长、章节数或页面文案。**新增一套卷后，复制一份并改成新路径；因新增内容改变的期望值要同步改成真实值，不能为了通过而删断言。** 新增试卷也可能改变“共几套卷 / 共几题”的页面计数，需要重新核对相关测试。
@@ -322,7 +326,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 ## 6. 常见坑与安全边界
 
 - **不要重跑一次性脚本**：`.tmp\upgrade_video_figures.py` 和 `.tmp\build_2025_video_lessons.py` 是为当时状态写的，重跑可能重复插入动作或覆盖后来的图示。改现有视频时，对当前 `lesson.json` 做增量编辑。
-- **两个脚本的试卷列表是手写的**：`src\optimize-mobile-videos.ps1` 和 `src\make-dist.ps1` 的 `$groups` 目前只含 2026、2025；新卷必须先加进去，否则转码和打包会漏掉它。
+- **两个脚本的试卷列表是手写的**：`src\optimize-mobile-videos.ps1` 和 `src\make-dist.ps1` 的 `$groups` 目前含 2026、2025、2024；新卷仍必须先加进去，否则转码和打包会漏掉它。
 - **不要沿用旧 CDN 提交**：只要视频有变化，`VIDEO_CDN_BASE` 必须指向包含新视频的阶段一提交，否则页面会继续播放旧 CDN 视频。页面线上哈希一致，不代表视频 CDN 已更新。
 - **部署脚本和文档同步是两件事**：`deploy_github.mjs` 只发布 `dist/`；README、DEPLOY、工作流文档、二维码要单独同步。同步可以用：
 
@@ -334,7 +338,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
   脚本只创建一份文档/二维码提交，不替换 `index.html` 或视频。同步后等 GitHub Pages 重建，再分别核对线上文档和索引的 SHA-256。
 
 - **改完文档要重新打包**：`make-dist.ps1` 会复制当前的 `DEPLOY.md` 到 `dist/`；所以更新 README / DEPLOY 后要重新运行它，ZIP 才包含最新文档（这一步不改变 `index.html`）。
-- **二维码也要换版本**：当前二维码已经指向 `?v=7`。以后发布递增缓存参数并重新生成二维码，否则微信用户可能仍看到旧页面。
+- **二维码也要换版本**：当前二维码已经指向 `?v=8`。以后发布递增缓存参数并重新生成二维码，否则微信用户可能仍看到旧页面。
 - **图示策略不接受“以后补”**：新视频要么有 `figure` 且有 `fig` / `cam` 动作，要么在 `lesson.meta` 写明 `figurePolicy: "board-only"` 和 `figureReason`。当前只有 2025 Q16 是 legacy 纯板书。
 - **不要把失败说成通过**：渲染失败、版式检查非零、视频时长不一致、本地或公网测试失败都算未完成；保留日志并说明卡点。
 
@@ -352,9 +356,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File src\make-dist.ps1
 
 ## 8. 当前图示覆盖与存量说明
 
-到 2026-12-30，10 段视频中 9 段已带图示动画：
+到 2026-12-31，15 段视频中 14 段已带图示动画：
 
 - 2026 Q15（solid3d）、Q16（plane2d）、Q17（graph：分布柱状图）、Q18（graph：椭圆与动直线）、Q19（graph：分段/奇函数图象）
 - 2025 Q17（solid3d）、Q15（graph：条件概率对比条形图）、Q18（graph：椭圆/轨迹圆）、Q19（graph：函数图象与峰值）
+- 2024 Q15（plane2d：三角形角度）、Q16（graph：椭圆与割线）、Q17（solid3d：四棱锥与辅助线）、Q18（graph：函数曲线与参数）、Q19（graph：下标分组点阵）
 
 目前只剩 **2025 Q16** 为历史纯板书视频（在 `src/check-video-figures.mjs` 的 `LEGACY_BOARD_ONLY` 中登记）；以后若重做，按本流程的“数列/部分和”思路补一个图示即可，补上 `figure` 后会自动从 legacy 转为合格项。新试卷默认不再享受 legacy 豁免。
